@@ -387,7 +387,7 @@ def clean_path(path):
     path = path.split("?")[0]
     path = re.sub(r"/{2,}", "/", path)
 
-    path = path.rstrip("/")
+    path = path.rstrip("/|")
     if not path.startswith("/"):
         path = "/" + path
 
@@ -441,6 +441,7 @@ def validate_path(path):
 
 @app.route("/<path:path>")
 def embedReddit(path):
+    path = path.rstrip("|")
     reddit_path = "https://www.reddit.com/" + path
 
     is_bot = bot_pattern.search(request.headers.get("User-Agent", ""))
