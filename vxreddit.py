@@ -444,7 +444,8 @@ def embedReddit(path):
     path = path.rstrip("|~*_")
     reddit_path = "https://www.reddit.com/" + path
 
-    is_bot = bot_pattern.search(request.headers.get("User-Agent", ""))
+    userAgent = request.headers.get("User-Agent", "")
+    is_bot = bot_pattern.search(userAgent) or "Fluxerbot" in userAgent # Fluxerbot is a workaround until https://github.com/monperrus/crawler-user-agents/pull/514 is merged
 
     if not is_bot:
         response = redirect(reddit_path)
